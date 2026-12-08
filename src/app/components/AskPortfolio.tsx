@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import { education, experience, projects, publications, site, skills, stats } from '../../data/site'
@@ -132,6 +132,46 @@ export function AskPortfolio() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const navigate = useNavigate()
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const restoreRef = useRef<HTMLElement | null>(null)
+
+  const openModal = () => {
+    restoreRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : triggerRef.current
+    setOpen(true)
+  }
+
+  // Focus stays inside the dialog while it is open, and goes back to whatever
+  // opened it on close — including a close triggered by Escape from anywhere.
+  useEffect(() => {
+    if (!open) {
+      restoreRef.current?.focus()
+      restoreRef.current = null
+      return
+    }
+    const panel = panelRef.current
+    if (!panel) return
+    const focusable = () =>
+      Array.from(
+        panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])'),
+      ).filter((element) => element.offsetParent !== null)
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return
+      const items = focusable()
+      if (!items.length) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    panel.addEventListener('keydown', onKeyDown)
+    return () => panel.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -162,8 +202,11 @@ export function AskPortfolio() {
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={openModal}
+        aria-haspopup="dialog"
+        aria-expanded={open}
         className="fixed bottom-4 right-4 z-40 flex items-center gap-2 border border-gold/40 bg-bg/90 px-3 py-2.5 backdrop-blur-md transition-colors hover:border-gold hover:bg-surface sm:bottom-5 sm:right-5 sm:px-4 sm:py-3"
         aria-label="Ask this portfolio"
       >
@@ -175,12 +218,20 @@ export function AskPortfolio() {
       {open ? (
         <div className="fixed inset-0 z-[80] flex items-start justify-center bg-bg/80 px-4 pt-[12vh] backdrop-blur-sm" onClick={() => setOpen(false)}>
           <div
+            ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-label="Ask this portfolio"
             onClick={(event) => event.stopPropagation()}
             className="w-full max-w-2xl border border-gold/30 bg-surface shadow-[0_40px_120px_-40px_rgb(0_0_0/0.9)]"
           >
+            <p role="status" aria-live="polite" className="sr-only">
+              {query.trim()
+                ? results.length
+                  ? `${results.length} match${results.length === 1 ? '' : 'es'} for ${query.trim()}`
+                  : `No matches for ${query.trim()}`
+                : 'Type a topic, or pick one of the suggestions.'}
+            </p>
             <div className="flex items-center gap-3 border-b border-line px-4 py-3">
               <span className="label text-[8.5px] text-gold/80">ask</span>
               <input

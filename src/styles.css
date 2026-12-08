@@ -370,3 +370,32 @@
     color: #555;
   }
 }
+
+/* Keyboard entry points. The skip link is off-screen until it takes focus, and
+   every focusable control keeps a visible ring in the site's gold. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0b0705;
+  background: #d9a35e;
+  border: 1px solid #d9a35e;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 2px solid #d9a35e;
+  outline-offset: 2px;
+}

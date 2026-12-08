@@ -52,6 +52,8 @@ function Pages() {
     <AnimatePresence mode="wait" initial={false}>
       <motion.main
         key={location.pathname}
+        id="main"
+        tabIndex={-1}
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
@@ -74,6 +76,9 @@ function Pages() {
 export function App() {
   return (
     <BrowserRouter>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <TitleSequence />
       <Seo />
       <ScrollManager />

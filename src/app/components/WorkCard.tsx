@@ -17,7 +17,7 @@ export function WorkCard({ project, index = 0 }: { project: Project; index?: num
         <div className="relative aspect-[3/4] overflow-hidden border border-line bg-surface-2 transition-colors duration-700 group-hover:border-gold/55">
           <img
             src={project.poster}
-            alt=""
+            alt={`${project.title} — key art for the ${project.category} case file`}
             loading="lazy"
             className="size-full object-cover opacity-85 transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] group-hover:opacity-100"
           />
