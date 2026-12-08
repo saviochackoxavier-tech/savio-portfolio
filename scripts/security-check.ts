@@ -2,12 +2,16 @@
 //   bun scripts/security-check.ts
 // It exercises the real Hono app with a stub ASSETS binding.
 import app from '../src/worker/index'
+import { projects } from '../src/data/site'
 
 type Env = { ASSETS: { fetch: (req: Request) => Promise<Response> } }
 
+// The real shell, so the SEO splice is exercised against the shipped markers.
+const shell = await Bun.file(new URL('../index.html', import.meta.url)).text()
+
 const assets: Env['ASSETS'] = {
   fetch: async () =>
-    new Response('<!doctype html><html><body>ok</body></html>', {
+    new Response(shell, {
       status: 200,
       headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0' },
     }),
@@ -34,7 +38,60 @@ const ok = (name: string, pass: boolean, detail = '') => {
 
 const page = await app.request('/', {}, env)
 ok('asset response is 200', page.status === 200, `got ${page.status}`)
-ok('asset body still reaches the client', (await page.text()).includes('ok'))
+ok('shell keeps its SEO markers', shell.includes('<!--seo:start-->') && shell.includes('<!--seo:end-->'))
+
+const ORIGIN = 'https://savio-chacko-xavier-portfolio-oasaox.freebuff.site'
+const headOf = async (path: string) => {
+  const response = await app.request(path, {}, env)
+  const html = await response.text()
+  const json = html.match(/<script type="application\/ld\+json" data-route-jsonld>([\s\S]*?)<\/script>/)?.[1]
+  return {
+    status: response.status,
+    html,
+    title: html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '',
+    canonical: html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? '',
+    ogUrl: html.match(/<meta property="og:url" content="([^"]+)"/)?.[1] ?? '',
+    ogImage: html.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? '',
+    jsonLd: json ? (JSON.parse(json) as Record<string, unknown>) : undefined,
+  }
+}
+
+const home = await headOf('/')
+ok('home title is unchanged', home.title === 'Savio Chacko Xavier — AI engineer and security builder', home.title)
+ok('home is Person JSON-LD', home.jsonLd?.['@type'] === 'Person', String(home.jsonLd?.['@type']))
+ok('home canonical', home.canonical === `${ORIGIN}/`, home.canonical)
+
+const aboutPage = await headOf('/about')
+ok('about has its own title', aboutPage.title === 'About — Savio Chacko Xavier', aboutPage.title)
+ok('about canonical + og:url agree', aboutPage.canonical === `${ORIGIN}/about` && aboutPage.ogUrl === aboutPage.canonical, aboutPage.canonical)
+ok('about is ProfilePage JSON-LD', aboutPage.jsonLd?.['@type'] === 'ProfilePage', String(aboutPage.jsonLd?.['@type']))
+
+const githubPage = await headOf('/github')
+ok('github has its own title', githubPage.title === `GitHub raid — ${projects.length} public builds`, githubPage.title)
+ok('github is CollectionPage JSON-LD', githubPage.jsonLd?.['@type'] === 'CollectionPage', String(githubPage.jsonLd?.['@type']))
+const listed = ((githubPage.jsonLd?.hasPart as { itemListElement?: unknown[] } | undefined)?.itemListElement ?? []).length
+ok('github JSON-LD lists every case file', listed === projects.length, `got ${listed}`)
+
+const withPoster = projects.find((p) => p.poster)
+const withoutPoster = projects.find((p) => !p.poster)
+if (withPoster) {
+  const art = await headOf(`/work/${withPoster.slug}`)
+  ok('case file title names the project', art.title.startsWith(`${withPoster.title} — `), art.title)
+  ok('case file canonical is its own URL', art.canonical === `${ORIGIN}/work/${withPoster.slug}`, art.canonical)
+  ok('case file shares its poster', art.ogImage === `${ORIGIN}${withPoster.poster}`, art.ogImage)
+  ok('case file is CreativeWork JSON-LD', art.jsonLd?.['@type'] === 'CreativeWork', String(art.jsonLd?.['@type']))
+  ok('case file JSON-LD links its repository', art.jsonLd?.codeRepository === withPoster.href)
+  ok('case file description differs from home', art.jsonLd?.description !== home.jsonLd?.description)
+}
+if (withoutPoster) {
+  const plain = await headOf(`/work/${withoutPoster.slug}`)
+  ok('poster-less case file falls back to the site card', plain.ogImage === `${ORIGIN}/images/og.jpg`, plain.ogImage)
+}
+const missing = await headOf('/work/not-a-real-project')
+ok('unknown route falls back to the home card', missing.canonical === `${ORIGIN}/`, missing.canonical)
+
+const uniqueTitles = new Set(await Promise.all(['/', '/about', '/github', ...projects.map((p) => `/work/${p.slug}`)].map(async (p) => (await headOf(p)).title)))
+ok('all 30 routes have distinct titles', uniqueTitles.size === 30, `${uniqueTitles.size} unique`)
 
 for (const [header, want] of Object.entries(expected)) {
   const got = page.headers.get(header) ?? ''

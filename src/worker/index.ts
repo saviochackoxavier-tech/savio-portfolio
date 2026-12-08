@@ -1,10 +1,10 @@
 import { Hono } from 'hono'
 
+import { seoFor, seoTags } from '../data/seo'
 import { projects } from '../data/site'
 
 type Env = { ASSETS: Fetcher }
 
-// The canonical origin, matching the og:url in index.html.
 const ORIGIN = 'https://savio-chacko-xavier-portfolio-oasaox.freebuff.site'
 
 // Built from the same list the router renders, so a new case file can never be
@@ -81,6 +81,29 @@ app.get('/sitemap.xml', (c) =>
 // tel. Anything under /api is a 404 so the app has no writable surface.
 app.all('/api/*', (c) => c.json({ error: 'Not found.' }, 404))
 
-app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw))
+// The shell is the same file for every route, so the per-route head is spliced
+// in here: crawlers and share bots never run the app and would otherwise see
+// the home page's title on all thirty URLs.
+const HEAD_START = '<!--seo:start-->'
+const HEAD_END = '<!--seo:end-->'
+
+function withRouteHead(html: string, pathname: string) {
+  const start = html.indexOf(HEAD_START)
+  const end = html.indexOf(HEAD_END)
+  if (start === -1 || end === -1 || end < start) return html
+  const head = seoTags(seoFor(pathname))
+  return `${html.slice(0, start + HEAD_START.length)}\n${head}\n    ${html.slice(end)}`
+}
+
+app.all('*', async (c) => {
+  const asset = await c.env.ASSETS.fetch(c.req.raw)
+  if (!(asset.headers.get('content-type') ?? '').includes('text/html')) return asset
+
+  const html = withRouteHead(await asset.text(), new URL(c.req.url).pathname)
+  const headers = new Headers(asset.headers)
+  headers.delete('content-length')
+  headers.delete('etag')
+  return new Response(html, { status: asset.status, headers })
+})
 
 export default app

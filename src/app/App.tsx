@@ -6,6 +6,7 @@ import { AskPortfolio } from './components/AskPortfolio'
 import { Footer } from './components/Footer'
 import { Hud } from './components/Hud'
 import { Nav } from './components/Nav'
+import { Seo } from './components/Seo'
 import { TitleSequence } from './components/TitleSequence'
 import { Home } from './pages/Home'
 import { Work } from './pages/Work'
@@ -74,6 +75,7 @@ export function App() {
   return (
     <BrowserRouter>
       <TitleSequence />
+      <Seo />
       <ScrollManager />
       <Progress />
       <Hud />
