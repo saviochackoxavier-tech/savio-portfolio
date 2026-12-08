@@ -51,7 +51,7 @@ export function Nav() {
   return (
     <header className={cx('fixed inset-x-0 top-0 z-40 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]', hidden && '-translate-y-full')}>
       <div className="border-b border-line/70 bg-bg/70 backdrop-blur-md">
-        <div className="mx-auto flex h-[66px] max-w-[1400px] items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-[66px] max-w-[1400px] items-center justify-between px-4 sm:px-8">
           <Link to="/" className="group flex items-center gap-3">
             <span className="size-8 shrink-0 overflow-hidden border border-gold/40 transition-colors duration-500 group-hover:border-gold">
               <img src="/images/savio-avatar.jpg" alt="" width={32} height={32} className="size-full object-cover" />
@@ -59,11 +59,11 @@ export function Nav() {
             <span className="label hidden text-muted transition-colors duration-500 group-hover:text-fg sm:block">{site.name}</span>
           </Link>
 
-          <nav className="flex items-center gap-5 sm:gap-7">
+          <nav className="flex items-center gap-3 sm:gap-7">
             {link('/#work', 'Work')}
             {link('/about', 'About')}
             {link('/github', 'GitHub')}
-            <a href={`mailto:${site.email}`} className="btn-ghost h-9 px-3 text-[8.5px] sm:px-4 sm:text-[9px]">
+            <a href={`mailto:${site.email}`} className="btn-ghost h-9 px-2.5 text-[8.5px] sm:px-4 sm:text-[9px]">
               Contact
             </a>
             <button
@@ -71,7 +71,7 @@ export function Nav() {
               onClick={tone.toggle}
               aria-pressed={tone.on}
               title={tone.on ? 'Mute the room tone' : 'Play a quiet room tone'}
-              className="label group flex items-center gap-2 text-faint transition-colors hover:text-gold"
+              className="label group flex items-center gap-2 text-faint transition-colors hover:text-gold max-[359px]:hidden"
             >
               <span aria-hidden className="flex items-end gap-[2px]">
                 <span className={cx('w-[2px] bg-current transition-all duration-300', tone.on ? 'h-3' : 'h-1')} />

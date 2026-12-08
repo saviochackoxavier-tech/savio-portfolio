@@ -1,30 +1,28 @@
 import { expect, test } from 'bun:test'
 import app from '../src/worker/index'
 
-const routes = ['/api/contact']
+// The site has no API: contact is mailto/tel only, so /api exists solely to
+// answer 404 instead of letting the SPA asset handler serve HTML for it.
 
-test('malformed public form input is rejected with JSON rather than a server error', async () => {
-  for (const route of routes) {
-    for (const body of ['null', '[]', '{}', '{', '{"email": {}}']) {
-      const response = await app.request(`https://example.test${route}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body,
-      })
-      expect(response.status).toBeGreaterThanOrEqual(400)
-      expect(response.status).toBeLessThan(500)
+test('every /api method answers JSON 404, never the SPA fallback', async () => {
+  for (const route of ['/api/contact', '/api/missing', '/api']) {
+    for (const method of ['GET', 'POST', 'PUT', 'DELETE']) {
+      const response = await app.request(`https://example.test${route}`, { method })
+      expect(response.status).toBe(404)
+      expect(response.headers.get('content-type')).toContain('application/json')
       expect((await response.json()).error).toBeString()
     }
   }
 })
 
-test('oversized requests and unknown API routes never fall through to HTML', async () => {
-  const oversized = await app.request(`https://example.test${routes[0]}`, {
-    method: 'POST',
-    body: 'x'.repeat(20_000),
-  })
-  expect(oversized.status).toBe(413)
-  const missing = await app.request('https://example.test/api/missing')
-  expect(missing.status).toBe(404)
-  expect((await missing.json()).error).toBeString()
+test('malformed and oversized bodies never reach a server error or HTML', async () => {
+  for (const body of ['null', '[]', '{}', '{', '{"email": {}}', 'x'.repeat(20_000)]) {
+    const response = await app.request('https://example.test/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+    })
+    expect(response.status).toBe(404)
+    expect((await response.json()).error).toBeString()
+  }
 })

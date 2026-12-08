@@ -44,6 +44,10 @@ for (const [header, want] of Object.entries(expected)) {
 const api = await app.request('/api/contact', { method: 'POST' }, env)
 ok('POST /api/contact is 404', api.status === 404, `got ${api.status}`)
 
+const robots = await app.request('/robots.txt', {}, env)
+ok('robots.txt is plain text, not the SPA', robots.status === 200 && (robots.headers.get('content-type') ?? '').startsWith('text/plain'), robots.headers.get('content-type') ?? 'missing')
+ok('robots.txt disallows the API', (await robots.text()).includes('Disallow: /api/'))
+
 const sec = await app.request('/.well-known/security.txt', {}, env)
 const secBody = await sec.text()
 ok('security.txt is 200', sec.status === 200, `got ${sec.status}`)

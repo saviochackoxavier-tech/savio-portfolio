@@ -33,7 +33,8 @@ export function Footer() {
             <Reveal delay={0.2} className="mt-9 flex flex-wrap items-center gap-3">
               <Magnetic>
                 <a href={`mailto:${site.email}`} className="btn-gold">
-                  {site.email}
+                  <span className="max-[359px]:hidden">{site.email}</span>
+                  <span className="hidden max-[359px]:inline">Email</span>
                   <ArrowUpRight className="size-3.5" />
                 </a>
               </Magnetic>

@@ -46,6 +46,15 @@ app.get('/.well-known/security.txt', (c) =>
   }),
 )
 
+// Without this route the SPA fallback answers /robots.txt with the app's HTML,
+// which a crawler reads as an invalid rule file.
+app.get('/robots.txt', (c) =>
+  c.text('User-agent: *\nAllow: /\nDisallow: /api/\n', 200, {
+    'Content-Type': 'text/plain; charset=utf-8',
+    'Cache-Control': 'public, max-age=86400',
+  }),
+)
+
 // There is no API here: the site is static, the contact links are mailto and
 // tel. Anything under /api is a 404 so the app has no writable surface.
 app.all('/api/*', (c) => c.json({ error: 'Not found.' }, 404))

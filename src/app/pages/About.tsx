@@ -120,7 +120,7 @@ export function About() {
             {stats.map((s) => (
               <div key={s.label}>
                 <p className="font-display text-[46px] leading-none text-gold-soft sm:text-[64px]">{s.value}</p>
-                <p className="label mt-2 text-faint">{s.label}</p>
+                <p className="label mt-2 hyphens-auto break-words text-faint">{s.label}</p>
               </div>
             ))}
           </Reveal>
