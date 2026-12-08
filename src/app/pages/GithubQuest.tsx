@@ -195,7 +195,7 @@ function QuestLog() {
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line/70 pb-3">
           <h2 className="font-display text-4xl text-fg sm:text-5xl">Quest log</h2>
           <p className="label text-[9px] text-faint">
-            {visible.length} of {quests.length} · cleared in build order
+            {visible.length} of {quests.length} · {quests.filter((quest) => quest.project).length} with case files
           </p>
         </div>
       </Reveal>
