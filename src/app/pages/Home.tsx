@@ -271,8 +271,8 @@ function Chronicle() {
           Showing {String(list.length).padStart(2, '0')} of {projects.length} · {trackLabel(track)}
         </p>
         <a href={site.socials[0].href} target="_blank" rel="noreferrer" className="btn-ghost h-11">
-          <span className="sm:hidden">github.com/savio</span>
-          <span className="hidden sm:inline">github.com/saviochackoxavier-tech</span>
+          <span className="min-[400px]:hidden">GitHub profile</span>
+          <span className="hidden min-[400px]:inline">github.com/saviochackoxavier-tech</span>
           <ArrowUpRight className="size-3.5" />
         </a>
       </div>
