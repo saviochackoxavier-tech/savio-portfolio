@@ -291,3 +291,82 @@
     color: var(--color-muted);
   }
 }
+
+/* Printing /about should give a clean document, not a screenshot of the site:
+   drop the fixed chrome (nav, progress bar, HUD, assistant, title sequence),
+   flatten the reveal animations, and keep entries from splitting across pages. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  [class~='fixed'],
+  header,
+  footer,
+  [data-print='hide'] {
+    display: none !important;
+  }
+
+  * {
+    opacity: 1 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  main,
+  article {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  h1 {
+    font-size: 26pt !important;
+    line-height: 1.05 !important;
+  }
+
+  h2 {
+    font-size: 13pt !important;
+    break-after: avoid;
+  }
+
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  li,
+  figure,
+  blockquote,
+  ul,
+  dl,
+  .image-frame {
+    break-inside: avoid;
+  }
+
+  img {
+    max-height: 55mm;
+    width: auto;
+  }
+
+  a {
+    color: #111 !important;
+    text-decoration: none;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 7.5pt;
+    color: #555;
+  }
+}

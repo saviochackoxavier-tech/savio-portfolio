@@ -63,6 +63,9 @@ export function Nav() {
             {link('/#work', 'Work')}
             {link('/about', 'About')}
             {link('/github', 'GitHub')}
+            <a href="/cv.pdf" download className="label text-muted transition-colors duration-300 hover:text-gold-soft">
+              CV
+            </a>
             <a href={`mailto:${site.email}`} className="btn-ghost h-9 px-2.5 text-[8.5px] sm:px-4 sm:text-[9px]">
               Contact
             </a>

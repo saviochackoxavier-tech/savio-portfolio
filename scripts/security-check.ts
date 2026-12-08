@@ -109,6 +109,12 @@ ok('sitemap lists 30 URLs', locs.length === 30, `got ${locs.length}`)
 ok('sitemap covers the fixed pages', ['/', '/about', '/github'].every((p) => locs.includes(`${SITE_ORIGIN}${p}`)))
 ok('sitemap covers every case file', locs.filter((u) => u.includes('/work/')).length === 27, `got ${locs.filter((u) => u.includes('/work/')).length}`)
 
+const cv = Bun.file('public/cv.pdf')
+const cvBytes = new Uint8Array(await cv.arrayBuffer())
+ok('downloadable CV exists', await cv.exists())
+ok('CV starts with a PDF header', new TextDecoder().decode(cvBytes.subarray(0, 5)) === '%PDF-', new TextDecoder().decode(cvBytes.subarray(0, 5)))
+ok('CV is a real document, not a stub', cvBytes.byteLength > 20_000, `${Math.round(cvBytes.byteLength / 1024)} kB`)
+
 const robots = await app.request('/robots.txt', {}, env)
 ok('robots.txt is plain text, not the SPA', robots.status === 200 && (robots.headers.get('content-type') ?? '').startsWith('text/plain'), robots.headers.get('content-type') ?? 'missing')
 const robotsBody = await robots.text()

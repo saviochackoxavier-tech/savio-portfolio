@@ -25,7 +25,7 @@ export function About() {
       <div className="mt-14 grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
         <Reveal>
           <div className="relative">
-            <div className="image-frame frame-line relative aspect-[3/4]">
+            <div data-print="hide" className="image-frame frame-line relative aspect-[3/4]">
               <img
                 src="/images/savio.webp"
                 alt={`Portrait of ${site.name}`}
@@ -33,7 +33,7 @@ export function About() {
               />
               <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_20%,transparent,rgb(11_7_5/0.55))]" />
             </div>
-            <p className="label mt-3 flex items-center justify-between text-faint">
+            <p data-print="hide" className="label mt-3 flex items-center justify-between text-faint">
               <span>Fig. 01 — Savio, Kochi</span>
               <span className="text-gold/50">2026</span>
             </p>
