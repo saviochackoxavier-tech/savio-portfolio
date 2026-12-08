@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 import { achievements, level, nextLevel, quests, skills, snapshot, snapshotLabel, totalBytes, joinedLabel } from '../../data/github'
 import { projects, site } from '../../data/site'
 import { Corners, ChapterLabel, Reveal } from '../components/motion'
+import { SkillUniverse } from '../components/SkillUniverse'
 import { cx } from '../lib/cx'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -120,6 +121,22 @@ function PlayerCard() {
             </div>
           </div>
         </div>
+      </Reveal>
+    </section>
+  )
+}
+
+function Universe() {
+  return (
+    <section className="mx-auto max-w-[1400px] px-5 pb-14 sm:px-8 sm:pb-20">
+      <Reveal>
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line/70 pb-3">
+          <h2 className="font-display text-4xl text-fg sm:text-5xl">Skill universe</h2>
+          <p className="label text-[9px] text-faint">languages as stars, shared repositories as the lines</p>
+        </div>
+      </Reveal>
+      <Reveal className="mt-8">
+        <SkillUniverse />
       </Reveal>
     </section>
   )
@@ -396,6 +413,7 @@ export function GithubQuest() {
     <>
       <Hero />
       <PlayerCard />
+      <Universe />
       <SkillTree />
       <QuestLog />
       <Bosses />

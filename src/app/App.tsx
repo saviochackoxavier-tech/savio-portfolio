@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
 import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 
+import { AskPortfolio } from './components/AskPortfolio'
 import { Footer } from './components/Footer'
 import { Hud } from './components/Hud'
 import { Nav } from './components/Nav'
@@ -66,6 +67,7 @@ export function App() {
       <Nav />
       <Pages />
       <Footer />
+      <AskPortfolio />
     </BrowserRouter>
   )
 }

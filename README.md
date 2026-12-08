@@ -47,6 +47,21 @@ quest log, raid bosses and achievements.
 The snapshot is baked in at build time. The browser never calls the GitHub API,
 so the page works with the CSP locked to `'self'` and needs no token.
 
+## Ask this portfolio
+
+`src/app/components/AskPortfolio.tsx` is a client-side search over the site's
+own data, opened with `/` or the button in the corner. It scores every project,
+role, paper, toolkit group and contact answer against the query and links to the
+source page. There is no model, no API key and no network call: it can only
+answer from this repository's content.
+
+## Social card and profile banner
+
+`py -3 scripts/make-social.py` rebuilds `public/images/og.jpg` (1200×630 share
+card, wired into the Open Graph and Twitter meta tags) and
+`public/images/profile-banner.jpg` (used at the top of the GitHub profile
+README). Both use the portrait and the site palette.
+
 Motion respects `prefers-reduced-motion`, and the title sequence runs once per tab.
 
 ## Deploy with Freebuff Sites
