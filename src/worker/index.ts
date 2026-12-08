@@ -1,18 +1,17 @@
 import { Hono } from 'hono'
 
+import { SITE_ORIGIN } from '../data/origin'
 import { seoFor, seoTags } from '../data/seo'
 import { projects } from '../data/site'
 
 type Env = { ASSETS: Fetcher }
-
-const ORIGIN = 'https://savio-chacko-xavier-portfolio-oasaox.freebuff.site'
 
 // Built from the same list the router renders, so a new case file can never be
 // missing from the sitemap.
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...['/', '/about', '/github', ...projects.map((p) => `/work/${p.slug}`)].map((path) => `  <url><loc>${ORIGIN}${path}</loc></url>`),
+  ...['/', '/about', '/github', ...projects.map((p) => `/work/${p.slug}`)].map((path) => `  <url><loc>${SITE_ORIGIN}${path}</loc></url>`),
   '</urlset>',
   '',
 ].join('\n')
@@ -64,7 +63,7 @@ app.get('/.well-known/security.txt', (c) =>
 // Without this route the SPA fallback answers /robots.txt with the app's HTML,
 // which a crawler reads as an invalid rule file.
 app.get('/robots.txt', (c) =>
-  c.text(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${ORIGIN}/sitemap.xml\n`, 200, {
+  c.text(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`, 200, {
     'Content-Type': 'text/plain; charset=utf-8',
     'Cache-Control': 'public, max-age=86400',
   }),

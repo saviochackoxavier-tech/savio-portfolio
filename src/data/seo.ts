@@ -1,9 +1,8 @@
 // One source of truth for what each URL says about itself. The worker renders
 // these tags into the HTML shell so crawlers and share bots see them without
 // running the app, and the router reapplies them on client-side navigation.
+import { SITE_ORIGIN } from './origin'
 import { projects, site } from './site'
-
-export const ORIGIN = 'https://savio-chacko-xavier-portfolio-oasaox.freebuff.site'
 
 export interface RouteSeo {
   title: string
@@ -29,8 +28,8 @@ const person = {
   '@type': 'Person',
   name: site.name,
   jobTitle: site.role,
-  url: `${ORIGIN}/`,
-  image: `${ORIGIN}/images/savio.webp`,
+  url: `${SITE_ORIGIN}/`,
+  image: `${SITE_ORIGIN}/images/savio.webp`,
   email: `mailto:${site.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Kochi', addressCountry: 'IN' },
   sameAs: site.socials.filter((s) => s.label !== 'Email').map((s) => s.href),
@@ -62,7 +61,7 @@ const monthOf = (label: string) => {
 const home: RouteSeo = {
   title: `${site.name} — AI engineer and security builder`,
   description: trim(`${projects.length} public builds in AI, security and data. RAG agents, deepfake defence and quantum-ML research from Kochi, India.`),
-  canonical: `${ORIGIN}/`,
+  canonical: `${SITE_ORIGIN}/`,
   image: DEFAULT_IMAGE,
   imageAlt: DEFAULT_IMAGE_ALT,
   type: 'website',
@@ -74,7 +73,7 @@ const about: RouteSeo = {
   description: trim(
     `${site.role}. Based in ${site.location}. Experience, education and the stack behind ${projects.length} public builds in AI, security and data.`,
   ),
-  canonical: `${ORIGIN}/about`,
+  canonical: `${SITE_ORIGIN}/about`,
   image: DEFAULT_IMAGE,
   imageAlt: DEFAULT_IMAGE_ALT,
   type: 'profile',
@@ -82,7 +81,7 @@ const about: RouteSeo = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     name: `About ${site.name}`,
-    url: `${ORIGIN}/about`,
+    url: `${SITE_ORIGIN}/about`,
     mainEntity: { '@context': 'https://schema.org', ...person },
   },
 }
@@ -92,7 +91,7 @@ const github: RouteSeo = {
   description: trim(
     `Every public repository turned into a skill tree: languages, a quest log, featured bosses and achievements, built from a GitHub API snapshot.`,
   ),
-  canonical: `${ORIGIN}/github`,
+  canonical: `${SITE_ORIGIN}/github`,
   image: '/images/profile-banner.jpg',
   imageAlt: 'Savio Chacko Xavier profile banner',
   type: 'website',
@@ -100,7 +99,7 @@ const github: RouteSeo = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: `GitHub raid — ${projects.length} public builds`,
-    url: `${ORIGIN}/github`,
+    url: `${SITE_ORIGIN}/github`,
     about: { '@context': 'https://schema.org', ...person },
     hasPart: {
       '@type': 'ItemList',
@@ -108,7 +107,7 @@ const github: RouteSeo = {
       itemListElement: projects.map((project, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        url: `${ORIGIN}/work/${project.slug}`,
+        url: `${SITE_ORIGIN}/work/${project.slug}`,
         name: project.title,
       })),
     },
@@ -134,7 +133,7 @@ export function seoFor(pathname: string): RouteSeo {
   return {
     title: `${project.title} — ${project.category} | ${site.name}`,
     description,
-    canonical: `${ORIGIN}/work/${project.slug}`,
+    canonical: `${SITE_ORIGIN}/work/${project.slug}`,
     image,
     imageAlt: `${project.title} — ${project.category}`,
     type: 'article',
@@ -144,8 +143,8 @@ export function seoFor(pathname: string): RouteSeo {
       name: project.title,
       headline: project.title,
       description,
-      url: `${ORIGIN}/work/${project.slug}`,
-      ...(image.startsWith('/images/og.jpg') ? {} : { image: `${ORIGIN}${image}` }),
+      url: `${SITE_ORIGIN}/work/${project.slug}`,
+      ...(image.startsWith('/images/og.jpg') ? {} : { image: `${SITE_ORIGIN}${image}` }),
       ...(created ? { datePublished: created } : {}),
       keywords: [...project.stack, project.category].join(', '),
       genre: project.category,
@@ -159,7 +158,7 @@ export function seoFor(pathname: string): RouteSeo {
 const escape = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-const absolute = (path: string) => (path.startsWith('http') ? path : `${ORIGIN}${path}`)
+const absolute = (path: string) => (path.startsWith('http') ? path : `${SITE_ORIGIN}${path}`)
 
 /** The meta tags for a route, shared by the worker's HTML and the client router. */
 export function seoMeta(seo: RouteSeo): { attr: 'name' | 'property'; key: string; value: string }[] {

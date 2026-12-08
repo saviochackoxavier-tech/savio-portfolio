@@ -1,8 +1,9 @@
 // Checks the worker's security surface without a browser or workerd:
 //   bun scripts/security-check.ts
 // It exercises the real Hono app with a stub ASSETS binding.
-import app from '../src/worker/index'
+import { SITE_ORIGIN } from '../src/data/origin'
 import { projects } from '../src/data/site'
+import app from '../src/worker/index'
 
 type Env = { ASSETS: { fetch: (req: Request) => Promise<Response> } }
 
@@ -40,7 +41,6 @@ const page = await app.request('/', {}, env)
 ok('asset response is 200', page.status === 200, `got ${page.status}`)
 ok('shell keeps its SEO markers', shell.includes('<!--seo:start-->') && shell.includes('<!--seo:end-->'))
 
-const ORIGIN = 'https://savio-chacko-xavier-portfolio-oasaox.freebuff.site'
 const headOf = async (path: string) => {
   const response = await app.request(path, {}, env)
   const html = await response.text()
@@ -59,11 +59,11 @@ const headOf = async (path: string) => {
 const home = await headOf('/')
 ok('home title is unchanged', home.title === 'Savio Chacko Xavier — AI engineer and security builder', home.title)
 ok('home is Person JSON-LD', home.jsonLd?.['@type'] === 'Person', String(home.jsonLd?.['@type']))
-ok('home canonical', home.canonical === `${ORIGIN}/`, home.canonical)
+ok('home canonical', home.canonical === `${SITE_ORIGIN}/`, home.canonical)
 
 const aboutPage = await headOf('/about')
 ok('about has its own title', aboutPage.title === 'About — Savio Chacko Xavier', aboutPage.title)
-ok('about canonical + og:url agree', aboutPage.canonical === `${ORIGIN}/about` && aboutPage.ogUrl === aboutPage.canonical, aboutPage.canonical)
+ok('about canonical + og:url agree', aboutPage.canonical === `${SITE_ORIGIN}/about` && aboutPage.ogUrl === aboutPage.canonical, aboutPage.canonical)
 ok('about is ProfilePage JSON-LD', aboutPage.jsonLd?.['@type'] === 'ProfilePage', String(aboutPage.jsonLd?.['@type']))
 
 const githubPage = await headOf('/github')
@@ -77,18 +77,18 @@ const withoutPoster = projects.find((p) => !p.poster)
 if (withPoster) {
   const art = await headOf(`/work/${withPoster.slug}`)
   ok('case file title names the project', art.title.startsWith(`${withPoster.title} — `), art.title)
-  ok('case file canonical is its own URL', art.canonical === `${ORIGIN}/work/${withPoster.slug}`, art.canonical)
-  ok('case file shares its poster', art.ogImage === `${ORIGIN}${withPoster.poster}`, art.ogImage)
+  ok('case file canonical is its own URL', art.canonical === `${SITE_ORIGIN}/work/${withPoster.slug}`, art.canonical)
+  ok('case file shares its poster', art.ogImage === `${SITE_ORIGIN}${withPoster.poster}`, art.ogImage)
   ok('case file is CreativeWork JSON-LD', art.jsonLd?.['@type'] === 'CreativeWork', String(art.jsonLd?.['@type']))
   ok('case file JSON-LD links its repository', art.jsonLd?.codeRepository === withPoster.href)
   ok('case file description differs from home', art.jsonLd?.description !== home.jsonLd?.description)
 }
 if (withoutPoster) {
   const plain = await headOf(`/work/${withoutPoster.slug}`)
-  ok('poster-less case file falls back to the site card', plain.ogImage === `${ORIGIN}/images/og.jpg`, plain.ogImage)
+  ok('poster-less case file falls back to the site card', plain.ogImage === `${SITE_ORIGIN}/images/og.jpg`, plain.ogImage)
 }
 const missing = await headOf('/work/not-a-real-project')
-ok('unknown route falls back to the home card', missing.canonical === `${ORIGIN}/`, missing.canonical)
+ok('unknown route falls back to the home card', missing.canonical === `${SITE_ORIGIN}/`, missing.canonical)
 
 const uniqueTitles = new Set(await Promise.all(['/', '/about', '/github', ...projects.map((p) => `/work/${p.slug}`)].map(async (p) => (await headOf(p)).title)))
 ok('all 30 routes have distinct titles', uniqueTitles.size === 30, `${uniqueTitles.size} unique`)
@@ -106,14 +106,14 @@ const sitemapBody = await sitemap.text()
 const locs = [...sitemapBody.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 ok('sitemap.xml is XML', sitemap.status === 200 && (sitemap.headers.get('content-type') ?? '').startsWith('application/xml'), sitemap.headers.get('content-type') ?? 'missing')
 ok('sitemap lists 30 URLs', locs.length === 30, `got ${locs.length}`)
-ok('sitemap covers the fixed pages', ['/', '/about', '/github'].every((p) => locs.includes(`https://savio-chacko-xavier-portfolio-oasaox.freebuff.site${p}`)))
+ok('sitemap covers the fixed pages', ['/', '/about', '/github'].every((p) => locs.includes(`${SITE_ORIGIN}${p}`)))
 ok('sitemap covers every case file', locs.filter((u) => u.includes('/work/')).length === 27, `got ${locs.filter((u) => u.includes('/work/')).length}`)
 
 const robots = await app.request('/robots.txt', {}, env)
 ok('robots.txt is plain text, not the SPA', robots.status === 200 && (robots.headers.get('content-type') ?? '').startsWith('text/plain'), robots.headers.get('content-type') ?? 'missing')
 const robotsBody = await robots.text()
 ok('robots.txt disallows the API', robotsBody.includes('Disallow: /api/'))
-ok('robots.txt points at the sitemap', robotsBody.includes('Sitemap: https://savio-chacko-xavier-portfolio-oasaox.freebuff.site/sitemap.xml'))
+ok('robots.txt points at the sitemap', robotsBody.includes(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`))
 
 const sec = await app.request('/.well-known/security.txt', {}, env)
 const secBody = await sec.text()
