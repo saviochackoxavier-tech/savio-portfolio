@@ -44,9 +44,19 @@ for (const [header, want] of Object.entries(expected)) {
 const api = await app.request('/api/contact', { method: 'POST' }, env)
 ok('POST /api/contact is 404', api.status === 404, `got ${api.status}`)
 
+const sitemap = await app.request('/sitemap.xml', {}, env)
+const sitemapBody = await sitemap.text()
+const locs = [...sitemapBody.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+ok('sitemap.xml is XML', sitemap.status === 200 && (sitemap.headers.get('content-type') ?? '').startsWith('application/xml'), sitemap.headers.get('content-type') ?? 'missing')
+ok('sitemap lists 30 URLs', locs.length === 30, `got ${locs.length}`)
+ok('sitemap covers the fixed pages', ['/', '/about', '/github'].every((p) => locs.includes(`https://savio-chacko-xavier-portfolio-oasaox.freebuff.site${p}`)))
+ok('sitemap covers every case file', locs.filter((u) => u.includes('/work/')).length === 27, `got ${locs.filter((u) => u.includes('/work/')).length}`)
+
 const robots = await app.request('/robots.txt', {}, env)
 ok('robots.txt is plain text, not the SPA', robots.status === 200 && (robots.headers.get('content-type') ?? '').startsWith('text/plain'), robots.headers.get('content-type') ?? 'missing')
-ok('robots.txt disallows the API', (await robots.text()).includes('Disallow: /api/'))
+const robotsBody = await robots.text()
+ok('robots.txt disallows the API', robotsBody.includes('Disallow: /api/'))
+ok('robots.txt points at the sitemap', robotsBody.includes('Sitemap: https://savio-chacko-xavier-portfolio-oasaox.freebuff.site/sitemap.xml'))
 
 const sec = await app.request('/.well-known/security.txt', {}, env)
 const secBody = await sec.text()
