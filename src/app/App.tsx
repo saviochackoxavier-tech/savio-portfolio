@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 
 import { AskPortfolio } from './components/AskPortfolio'
@@ -7,10 +7,21 @@ import { Footer } from './components/Footer'
 import { Hud } from './components/Hud'
 import { Nav } from './components/Nav'
 import { TitleSequence } from './components/TitleSequence'
-import { About } from './pages/About'
-import { GithubQuest } from './pages/GithubQuest'
 import { Home } from './pages/Home'
 import { Work } from './pages/Work'
+
+// The two long read-only pages carry the GitHub snapshot and the skill graph,
+// so they load on demand instead of in the first paint.
+const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })))
+const GithubQuest = lazy(() => import('./pages/GithubQuest').then((m) => ({ default: m.GithubQuest })))
+
+function PageFallback() {
+  return (
+    <div aria-busy="true" className="flex min-h-[70vh] items-center justify-center">
+      <span className="label text-faint">Loading</span>
+    </div>
+  )
+}
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -45,13 +56,15 @@ function Pages() {
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
-        <Routes location={location}>
-          <Route index element={<Home />} />
-          <Route path="work/:slug" element={<Work />} />
-          <Route path="about" element={<About />} />
-          <Route path="github" element={<GithubQuest />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<PageFallback />}>
+          <Routes location={location}>
+            <Route index element={<Home />} />
+            <Route path="work/:slug" element={<Work />} />
+            <Route path="about" element={<About />} />
+            <Route path="github" element={<GithubQuest />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </motion.main>
     </AnimatePresence>
   )
