@@ -1,0 +1,689 @@
+{
+  "fetchedAt": "2026-12-08T05:24:38.823Z",
+  "login": "saviochackoxavier-tech",
+  "htmlUrl": "https://github.com/saviochackoxavier-tech",
+  "publicRepos": 28,
+  "followers": 0,
+  "createdAt": "2025-09-15T16:10:42Z",
+  "repos": [
+    {
+      "name": "SubTerra-Pulse-Dashboard",
+      "description": "An automated, high-density subsurface scanning intelligence dashboard built with Three.js, Tailwind CSS, and a multi-API data synthesis pipeline.",
+      "language": null,
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-05-24T04:09:19Z",
+      "pushedAt": "2026-05-24T04:09:20Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 2,
+      "languages": {}
+    },
+    {
+      "name": "personal-ai-policy",
+      "description": "My Personal AI Policy for responsible AI collaboration — built as part of the AI Fluency program by Anthropic.",
+      "language": null,
+      "topics": [
+        "ai-ethics",
+        "ai-fluency",
+        "anthropic",
+        "responsible-ai"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-06-16T06:52:28Z",
+      "pushedAt": "2026-06-16T06:53:29Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 5,
+      "languages": {}
+    },
+    {
+      "name": "intelligent-candidate-discovery",
+      "description": "An end-to-end intelligent candidate discovery pipeline using a two-stage semantic retrieval framework (Bi-Encoder & Cross-Encoder) to match profiles against job criteria.",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-06-17T15:35:00Z",
+      "pushedAt": "2026-06-17T15:50:37Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 19,
+      "languages": {
+        "Jupyter Notebook": 73668
+      }
+    },
+    {
+      "name": "WardEye-AI",
+      "description": null,
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-07-19T10:12:20Z",
+      "pushedAt": "2026-07-19T10:21:51Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 1671,
+      "languages": {
+        "HTML": 27101,
+        "Python": 26388,
+        "Batchfile": 360
+      }
+    },
+    {
+      "name": "project-kavach-agent",
+      "description": "Project Kavach-Agent: Autonomous cyber-reasoning system featuring multi-layered static triage, AFL++ fuzzing, and regressed LLM patching for automated vulnerability remediation.",
+      "language": null,
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-08-08T13:10:31Z",
+      "pushedAt": "2026-08-08T13:11:27Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 2492,
+      "languages": {}
+    },
+    {
+      "name": "seasonal-agriculture-performance-analysis",
+      "description": "An end-to-end performance analysis of seasonal agricultural trends using Python, evaluating crop yields, environmental factors, and economic returns to surface actionable insights for agricultural planning.",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-09-09T06:33:25Z",
+      "pushedAt": "2026-09-09T07:00:25Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 3133,
+      "languages": {
+        "Jupyter Notebook": 533253
+      }
+    },
+    {
+      "name": "SmartRecipe-AI",
+      "description": "RAG-based recipe preparation agent built with Langflow and IBM Granite for AICTE 2026.",
+      "language": "Python",
+      "topics": [
+        "ai-agent",
+        "aicte-2026",
+        "ibm-granite",
+        "langflow",
+        "python",
+        "rag"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-09-11T13:29:36Z",
+      "pushedAt": "2026-09-11T19:44:43Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 2494,
+      "languages": {
+        "Python": 6616
+      }
+    },
+    {
+      "name": "quantum-kernel-svm-benchmark",
+      "description": "Scalable Quantum Kernel SVM & Advanced Manifold Benchmark",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "kernel-methods",
+        "qiskit",
+        "quantum-computing",
+        "quantum-machine-learning",
+        "support-vector-machines"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-09-14T14:38:24Z",
+      "pushedAt": "2026-09-15T06:26:58Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 206,
+      "languages": {
+        "Jupyter Notebook": 277976
+      }
+    },
+    {
+      "name": "Q-Validate-Quantum-Kernel-Benchmarker",
+      "description": "Rigorous identity-disjoint benchmarking and geometric diagnostics for ZZ-entangled quantum-kernel SVMs.",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-09-17T12:09:51Z",
+      "pushedAt": "2026-09-17T13:07:16Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 723,
+      "languages": {
+        "Jupyter Notebook": 394036
+      }
+    },
+    {
+      "name": "vqc-nonlinear-cyber-research",
+      "description": "Variational Quantum Classification (VQC) for Cybersecurity Applications: A reproducible proof-of-concept exploring quantum machine learning on non-linear manifolds for advanced threat detection.",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "cybersecurity",
+        "manifold-learning",
+        "python",
+        "qiskit",
+        "quantum-computing",
+        "quantum-machine-learning",
+        "reproducible-research",
+        "ssrn",
+        "threat-classification",
+        "variational-quantum-classifier"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-09-20T12:59:36Z",
+      "pushedAt": "2026-09-20T13:10:38Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 373,
+      "languages": {
+        "Jupyter Notebook": 278608
+      }
+    },
+    {
+      "name": "ecotransit-sustainability-app",
+      "description": "EcoTransit V1: A Django-based smart transit and sustainability platform featuring OpenRouteService intelligent routing, carbon emission tracking, and SDG 11 & 13 alignment.",
+      "language": "Python",
+      "topics": [
+        "carbon-footprint",
+        "django",
+        "gamification",
+        "openrouteservice",
+        "smart-transit",
+        "sustainability"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-09-21T08:12:48Z",
+      "pushedAt": "2026-09-21T14:46:58Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 14244,
+      "languages": {
+        "Python": 166323,
+        "HTML": 19231,
+        "JavaScript": 6348,
+        "Mermaid": 1193,
+        "CSS": 608
+      }
+    },
+    {
+      "name": "supermarket-sales-analysis",
+      "description": "📊 Data Analytics & AI internship project analyzing 500 supermarket transactions to uncover customer behavior, branch profitability, and retail KPIs using Python, Pandas, and Excel.",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "business-intelligence",
+        "data-analytics",
+        "data-visualization",
+        "exploratory-data-analysis",
+        "pandas",
+        "python",
+        "retail-analytics"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-09-23T12:40:26Z",
+      "pushedAt": "2026-09-23T13:54:20Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 1660,
+      "languages": {
+        "Jupyter Notebook": 561958
+      }
+    },
+    {
+      "name": "fact_quest",
+      "description": "Turn live digital misinformation into a gamified RPG combat experience powered by SerpApi. Built for SerpApi India Hackathon 2026.",
+      "language": "Python",
+      "topics": [
+        "ai",
+        "django",
+        "fact-checking",
+        "gamification",
+        "hackathon",
+        "python",
+        "serpapi"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-10-04T13:11:50Z",
+      "pushedAt": "2026-10-04T14:05:02Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 37,
+      "languages": {
+        "Python": 17253,
+        "HTML": 11560,
+        "JavaScript": 2702,
+        "CSS": 1723
+      }
+    },
+    {
+      "name": "CivicRoute-AI",
+      "description": "Open-source citizen infrastructure reporting platform powered by Gemini 2.5 Flash, EXIF metadata extraction, and Level 1–100 urban guard gamification.",
+      "language": "Python",
+      "topics": [
+        "ai-vision",
+        "civic-tech",
+        "django",
+        "exif-parser",
+        "gamification",
+        "gemini-api",
+        "open-source",
+        "python",
+        "tailwind-css"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-10-27T15:02:10Z",
+      "pushedAt": "2026-10-27T15:17:41Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 64,
+      "languages": {
+        "Python": 107171,
+        "HTML": 70160
+      }
+    },
+    {
+      "name": "TrustLedger-AI",
+      "description": null,
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-10-30T11:27:17Z",
+      "pushedAt": "2026-10-30T11:29:58Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 72,
+      "languages": {
+        "Python": 111413,
+        "HTML": 43391
+      }
+    },
+    {
+      "name": "AeroSentry",
+      "description": "Advanced Urban Micro-Climate & Airspace Anomaly Defense Grid built with Hono, Cloudflare D1, and Web Crypto API.",
+      "language": "TypeScript",
+      "topics": [
+        "cloudflare-d1",
+        "cyberpunks",
+        "hackathon",
+        "hono",
+        "tailwind",
+        "typescript",
+        "web-crypto"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-03T12:42:07Z",
+      "pushedAt": "2026-11-03T13:05:05Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 69,
+      "languages": {
+        "TypeScript": 74118,
+        "JavaScript": 47094,
+        "CSS": 1745
+      }
+    },
+    {
+      "name": "carbon-aware-edge-scheduler-",
+      "description": "Autonomous Carbon-Aware Edge Scheduler with Parametric 3D Wave Model, ESG Ledger, and Orthogonal Credit-Risk Scoring",
+      "language": "Python",
+      "topics": [
+        "carbon-aware",
+        "django",
+        "edge-computing",
+        "fintech",
+        "flask",
+        "green-ai",
+        "parametric-wave",
+        "quantum-machine-learning",
+        "streamlit",
+        "sustainable-mlops"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-04T12:51:47Z",
+      "pushedAt": "2026-11-04T13:02:58Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 2051,
+      "languages": {
+        "Python": 32615
+      }
+    },
+    {
+      "name": "AutoClaw-Legal-Shield",
+      "description": "instant, autonomous, secure legal workbench for lawyers, in-house counsel, and solopreneurs. It ingests local files, parses clause families, calculates deterministic risk scores, generates robust counter-proposals, builds chronological fact timelines, and scrubs PII with zero data retention.",
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-06T09:09:56Z",
+      "pushedAt": "2026-11-06T09:18:48Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 1236,
+      "languages": {
+        "HTML": 108082
+      }
+    },
+    {
+      "name": "TrustShield",
+      "description": "Quantum-classical hybrid deepfake detector with verifiable evidence vault, chain-of-custody tracking, and carbon-aware scheduling.",
+      "language": null,
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-09T06:25:19Z",
+      "pushedAt": "2026-11-09T06:25:20Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 0,
+      "languages": {}
+    },
+    {
+      "name": "brewtrace-platform",
+      "description": "Production-ready specialty coffee platform with 3D card checkout and carbon-offset tracking.",
+      "language": "Vue",
+      "topics": [
+        "cybersecurity",
+        "direct-trade",
+        "ecommerce",
+        "fintech",
+        "python",
+        "sustainability",
+        "tailwindcss",
+        "vapt",
+        "vite",
+        "vue3"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-13T11:38:39Z",
+      "pushedAt": "2026-11-13T12:56:12Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 97,
+      "languages": {
+        "Vue": 116533,
+        "JavaScript": 29321,
+        "CSS": 16816,
+        "Python": 3396,
+        "HTML": 1329,
+        "TypeScript": 93
+      }
+    },
+    {
+      "name": "lexi-labyrinth",
+      "description": "The Mythological Contract Clause Escape Room — An infinite 1,000-level legal compliance puzzle game built with Django and Tailwind CSS.",
+      "language": null,
+      "topics": [
+        "cyberpunks",
+        "django",
+        "gamification",
+        "legal-tech",
+        "puzzle-game",
+        "python",
+        "tailwind-css"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-15T11:40:33Z",
+      "pushedAt": "2026-11-15T11:52:55Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 28,
+      "languages": {}
+    },
+    {
+      "name": "auraquant-qcore",
+      "description": "Full-stack Cyber-Quantum Quantitative Risk Engine & 3D WebGL Neural/Wave PDE Dashboard built with FastAPI, NumPy, pandas, PostgreSQL, and Three.js.",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-18T06:37:55Z",
+      "pushedAt": "2026-11-18T07:27:23Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 628,
+      "languages": {
+        "JavaScript": 60566,
+        "HTML": 36771,
+        "Python": 31701,
+        "Dockerfile": 1873
+      }
+    },
+    {
+      "name": "deadline-dost",
+      "description": "Deadline Dost — a local-first student deadline command centre built with React, Vite and Tailwind.",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-21T14:11:32Z",
+      "pushedAt": "2026-12-01T07:23:33Z",
+      "homepage": "https://deadline-dost.vercel.app",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 2908,
+      "languages": {
+        "JavaScript": 253753,
+        "CSS": 4495,
+        "HTML": 1167
+      }
+    },
+    {
+      "name": "khatasnap",
+      "description": "Zero-persistence micro-business ledger with client-side UPI receipt OCR, SHA-256 UTR duplicate protection, 30-day cash-crunch radar, and DPDP Act 2023 compliance.",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-22T16:25:34Z",
+      "pushedAt": "2026-11-22T17:21:57Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 1152,
+      "languages": {
+        "TypeScript": 159905,
+        "CSS": 21550,
+        "JavaScript": 94
+      }
+    },
+    {
+      "name": "kathapulse-ai",
+      "description": "Multilingual medicine safety, interaction checking, and batch recall assistant (English, Malayalam, Hindi) with RAM-only processing and offline PWA support — NeuraViz AI Challenge Stage 4 Finalist.",
+      "language": "Python",
+      "topics": [
+        "clinical-decision-support",
+        "fastapi",
+        "healthcare-ai",
+        "hindi",
+        "malayalam",
+        "medicine-safety",
+        "multilingual",
+        "neuraviz",
+        "pharmacovigilance",
+        "privacy-by-design",
+        "pwa",
+        "python"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-26T05:04:46Z",
+      "pushedAt": "2026-11-26T06:34:58Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 657,
+      "languages": {
+        "Python": 416468,
+        "JavaScript": 213047,
+        "CSS": 26552,
+        "HTML": 13870,
+        "Shell": 3835,
+        "Dockerfile": 1185,
+        "Procfile": 200
+      }
+    },
+    {
+      "name": "VeriFlow-AI",
+      "description": "Privacy-first multimodal deepfake & synthetic identity defense shield for India's Digital Public Infrastructure (DPI). Features 7-stage verification, client-side Web Crypto SHA-256 hashing, RAM-only zero retention, and HMAC audit trails.",
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-27T07:54:02Z",
+      "pushedAt": "2026-12-06T12:40:27Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 1836,
+      "languages": {
+        "Python": 177232,
+        "JavaScript": 45862,
+        "HTML": 42078,
+        "CSS": 7462,
+        "Dockerfile": 2001,
+        "Shell": 897
+      }
+    },
+    {
+      "name": "nyayamitra-ai",
+      "description": "Voice-first consumer grievance and legal redressal PWA for India - Consumer Protection Act 2019, DPDP consent, SHA-256 evidence, keyless Docker.",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-29T13:23:26Z",
+      "pushedAt": "2026-11-30T05:49:27Z",
+      "homepage": "https://nyayamitra-ai-nine.vercel.app",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 3233,
+      "languages": {
+        "TypeScript": 244845,
+        "Python": 45593,
+        "JavaScript": 11665,
+        "CSS": 6772,
+        "Dockerfile": 2891
+      }
+    },
+    {
+      "name": "Aura-AR-gallery",
+      "description": "AURA — AR-native virtual art gallery with Three.js 3D walkthroughs, real-scale WebAR placement, multilingual AI voice tours, Supabase RBAC/RLS security, and Capacitor mobile support.",
+      "language": null,
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-07T07:29:47Z",
+      "pushedAt": "2026-12-07T07:29:49Z",
+      "homepage": "",
+      "fork": false,
+      "archived": false,
+      "sizeKb": 0,
+      "languages": {}
+    }
+  ],
+  "languages": [
+    {
+      "name": "Jupyter Notebook",
+      "bytes": 2119499,
+      "repos": 6
+    },
+    {
+      "name": "Python",
+      "bytes": 1142169,
+      "repos": 12
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 670452,
+      "repos": 10
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 478961,
+      "repos": 4
+    },
+    {
+      "name": "HTML",
+      "bytes": 374740,
+      "repos": 11
+    },
+    {
+      "name": "Vue",
+      "bytes": 116533,
+      "repos": 1
+    },
+    {
+      "name": "CSS",
+      "bytes": 87723,
+      "repos": 9
+    },
+    {
+      "name": "Dockerfile",
+      "bytes": 7950,
+      "repos": 4
+    },
+    {
+      "name": "Shell",
+      "bytes": 4732,
+      "repos": 2
+    },
+    {
+      "name": "Mermaid",
+      "bytes": 1193,
+      "repos": 1
+    },
+    {
+      "name": "Batchfile",
+      "bytes": 360,
+      "repos": 1
+    },
+    {
+      "name": "Procfile",
+      "bytes": 200,
+      "repos": 1
+    }
+  ]
+}
